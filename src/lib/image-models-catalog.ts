@@ -45,7 +45,7 @@ export interface ApiSizeLimits {
 }
 
 export interface ImageModelEntry {
-	/** OpenRouter model id (ex.: `'google/gemini-3-pro-image-preview'`). */
+	/** OpenRouter model id (ex.: `'google/gemini-3-pro-image'`). */
 	id: string;
 	/** Nome PT-BR exibido no dropdown. */
 	label: string;
@@ -98,9 +98,9 @@ export interface ImageModelEntry {
 
 export const IMAGE_MODELS_CATALOG: ReadonlyArray<ImageModelEntry> = [
 	{
-		id: 'google/gemini-3-pro-image-preview',
+		id: 'google/gemini-3-pro-image',
 		label: 'Gemini 3 Pro Image · Nano Banana Pro (padrão laser)',
-		bestFor: ['laser', 'vector'],
+		bestFor: ['laser', 'vector', 'typography'],
 		speed: 'medium',
 		quality: 'top',
 		notes:
@@ -121,29 +121,7 @@ export const IMAGE_MODELS_CATALOG: ReadonlyArray<ImageModelEntry> = [
 		apiResolutions: ['1K', '2K', '4K'],
 		unifiedImagesApi: true,
 	},
-	{
-		id: 'google/gemini-3-pro-image',
-		label: 'Gemini 3 Pro Image · Nano Banana Pro (estável)',
-		bestFor: ['laser', 'vector', 'typography'],
-		speed: 'medium',
-		quality: 'top',
-		notes:
-			'Versão GA (estável) do Nano Banana Pro — mesmo "look laser" do padrão, sem o rótulo preview. Boa aderência ao prompt e renderização de texto acima da média. Prefira quando quiser estabilidade.',
-		apiAspectRatios: [
-			'1:1',
-			'2:3',
-			'3:2',
-			'3:4',
-			'4:3',
-			'4:5',
-			'5:4',
-			'9:16',
-			'16:9',
-			'21:9',
-		],
-		apiResolutions: ['1K', '2K', '4K'],
-		unifiedImagesApi: true,
-	},
+
 	{
 		id: 'openai/gpt-5.4-image-2',
 		label: 'OpenAI GPT-5.4 Image 2 (top qualidade · lento)',
@@ -278,6 +256,19 @@ export function getImageModelsCatalog(force = false): ImageModelEntry[] {
 	if (!force && cache && now - cache.at < TTL_MS) return cache.data;
 	cache = { at: now, data: [...IMAGE_MODELS_CATALOG] };
 	return cache.data;
+}
+
+/**
+ * Modelos que o provedor aposentou → substituto. O id antigo segue salvo em
+ * definições de tools e pode estar no env; mandá-lo ao OpenRouter dá 404.
+ */
+const RETIRED_IMAGE_MODELS: Readonly<Record<string, string>> = {
+	'google/gemini-3-pro-image-preview': 'google/gemini-3-pro-image',
+};
+
+/** Id que o provedor ainda serve para o modelo pedido. */
+export function currentImageModelId(id: string): string {
+	return RETIRED_IMAGE_MODELS[id] ?? id;
 }
 
 /** Busca uma entrada do catálogo pelo id do modelo. */
