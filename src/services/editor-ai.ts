@@ -18,7 +18,7 @@ import type {
 // Modelo do editor (porteira:325). Exportado porque é FIXO: a escolha de modelo
 // que o admin faz na Fábrica não vale para a edição com máscara, e quem registra
 // a imagem (galeria do Estúdio) precisa gravar o modelo que de fato rodou.
-export const EDITOR_MODEL = 'google/gemini-3-pro-image-preview';
+export const EDITOR_MODEL = 'google/gemini-3-pro-image';
 
 class EditorAiService {
 	// ── /editor/ai (porteira:231-437) ────────────────────────────────────────

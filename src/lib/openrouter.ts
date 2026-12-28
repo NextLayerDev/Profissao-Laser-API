@@ -5,7 +5,7 @@ export const openrouter = new OpenAI({
 	apiKey: process.env.OPENROUTER_API_KEY || 'not-configured',
 });
 
-export const PREVIA_MODEL = 'google/gemini-3-pro-image-preview';
+export const PREVIA_MODEL = 'google/gemini-3-pro-image';
 
 export interface GeminiImageMessage {
 	role: string;

@@ -1,6 +1,7 @@
 import sharp from 'sharp';
 import {
 	type ApiSizeLimits,
+	currentImageModelId,
 	EDIT_IMAGE_MODELS,
 	type EdicaoDeFoto,
 	findImageModel,
@@ -34,9 +35,9 @@ import { ToolEngineError } from './tool-errors.js';
  */
 export function resolveImageModel(override?: string): string {
 	const trimmed = override?.trim();
-	if (trimmed) return trimmed;
+	if (trimmed) return currentImageModelId(trimmed);
 	const envOverride = process.env.OPENROUTER_IMAGE_MODEL?.trim();
-	if (envOverride) return envOverride;
+	if (envOverride) return currentImageModelId(envOverride);
 	return getDefaultImageModelId();
 }
 // 240s: o topo de qualidade da OpenAI (gpt-5.4-image-2) faz reasoning + imagem

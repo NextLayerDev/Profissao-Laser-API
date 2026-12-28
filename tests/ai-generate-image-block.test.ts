@@ -130,7 +130,7 @@ describe('ai.generate_image', () => {
 	});
 
 	describe('raw_prompt (sem intermediação) — modelo com unifiedImagesApi (default)', () => {
-		// O modelo padrão (`google/gemini-3-pro-image-preview`) tem
+		// O modelo padrão (`google/gemini-3-pro-image`) tem
 		// `unifiedImagesApi:true` no catálogo, então `raw_prompt` roteia pro
 		// `POST /v1/images` via `fetch` global (não mais `create`/chat.completions).
 		let fetchMock: ReturnType<typeof vi.fn>;
@@ -159,7 +159,7 @@ describe('ai.generate_image', () => {
 			const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
 			expect(url).toBe('https://openrouter.ai/api/v1/images');
 			const body = JSON.parse(init.body as string);
-			expect(body.model).toBe('google/gemini-3-pro-image-preview');
+			expect(body.model).toBe('google/gemini-3-pro-image');
 			expect(body.prompt).toBe('copo azul');
 			expect(body.input_references).toBeUndefined();
 			expect(body.aspect_ratio).toBeUndefined();

@@ -30,7 +30,7 @@ beforeAll(() => {
 	process.env.OPENROUTER_API_KEY = 'test-key';
 });
 
-/** Presets reais do `google/gemini-3-pro-image-preview` (modelo padrão),
+/** Presets reais do `google/gemini-3-pro-image` (modelo padrão),
  * espelhados de `image-models-catalog.ts` — testado isolado, sem rede. */
 const GEMINI_PRESETS = [
 	'1:1',
@@ -227,7 +227,7 @@ describe('generateToolImage — dimensão final exata via /v1/images (raw_prompt
 				height: 512,
 				rawPrompt: true,
 			});
-			// O padrão (`gemini-3-pro-image-preview`) só declara ['1K','2K','4K'] —
+			// O padrão (`gemini-3-pro-image`) só declara ['1K','2K','4K'] —
 			// não existe '512' para comprar. A escolha sai da lista do modelo, nunca
 			// da tabela de faixas: pedir uma faixa que o modelo não aceita é erro
 			// 400 no provedor, não economia.
